@@ -1,0 +1,139 @@
+@use '../../styles/variables.scss' as *;
+
+.quizPage {
+  height: 100vh;
+  background: linear-gradient(180deg, #E0E7FF 0%, $color-bg-page 100%);
+}
+
+.container {
+  padding: 0 $spacing-lg $spacing-lg;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: $spacing-xl 0 $spacing-md;
+  .title {
+    font-size: 48rpx;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+}
+
+.quizCard {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20rpx);
+  border: 2rpx solid rgba(255, 255, 255, 0.8);
+  border-radius: $radius-lg;
+  padding: $spacing-xl $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-top: $spacing-lg;
+
+  .questionHeader {
+    margin-bottom: $spacing-xl;
+    
+    .questionIndex {
+      font-size: $font-size-sm;
+      font-weight: 600;
+      color: #6366F1;
+      background: rgba(99, 102, 241, 0.1);
+      padding: 6rpx 20rpx;
+      border-radius: $radius-round;
+      margin-bottom: $spacing-md;
+      display: inline-block;
+    }
+    
+    .questionText {
+      font-size: 36rpx;
+      font-weight: 600;
+      line-height: 1.6;
+      color: $color-text-primary;
+    }
+  }
+
+  .optionsList {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+
+    .optionItem {
+      padding: $spacing-lg;
+      border: 2rpx solid $color-border;
+      border-radius: $radius-md;
+      font-size: $font-size-md;
+      font-weight: 500;
+      color: $color-text-secondary;
+      transition: all 0.3s ease;
+      background: white;
+
+      &:active {
+        transform: scale(0.98);
+      }
+
+      &.selected {
+        background-color: rgba(99, 102, 241, 0.05);
+        border-color: #6366F1;
+        color: #6366F1;
+        box-shadow: 0 4rpx 12rpx rgba(99, 102, 241, 0.1);
+      }
+      
+      &.correct {
+        background-color: rgba(16, 185, 129, 0.05);
+        border-color: #10B981;
+        color: #10B981;
+        box-shadow: 0 4rpx 12rpx rgba(16, 185, 129, 0.1);
+      }
+      
+      &.wrong {
+        background-color: rgba(239, 68, 68, 0.05);
+        border-color: #EF4444;
+        color: #EF4444;
+      }
+    }
+  }
+}
+
+.actionArea {
+  margin-top: $spacing-xl;
+  
+  .submitBtn {
+    @include button-reset;
+    background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+    color: white;
+    height: 96rpx;
+    border-radius: $radius-button;
+    @include flex-center;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    box-shadow: 0 16rpx 32rpx -8rpx rgba(99, 102, 241, 0.4);
+    transition: all 0.3s ease;
+    
+    &:active {
+      opacity: 0.9;
+      transform: translateY(2rpx);
+    }
+    
+    &.disabled {
+      background: $color-border;
+      color: $color-text-placeholder;
+      box-shadow: none;
+    }
+  }
+}
+
+.resultArea {
+  margin-top: $spacing-xl;
+  padding: $spacing-lg;
+  border-radius: $radius-lg;
+  background-color: rgba($color-success, 0.1);
+  text-align: center;
+  
+  .resultText {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $color-success;
+    margin-bottom: $spacing-md;
+    display: block;
+  }
+}

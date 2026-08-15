@@ -1,0 +1,77 @@
+@forward './theme.scss';
+
+// Spacing
+$spacing-xs: 12rpx;
+$spacing-sm: 20rpx;
+$spacing-md: 32rpx;
+$spacing-lg: 40rpx;
+$spacing-xl: 56rpx;
+$spacing-xxl: 80rpx;
+
+// Radius
+$radius-sm: 16rpx;
+$radius-md: 24rpx;
+$radius-lg: 40rpx;
+$radius-button: 999rpx;
+$radius-round: 999rpx;
+
+// Shadows
+$shadow-card: 0 16rpx 48rpx -12rpx rgba(15, 23, 42, 0.05);
+$shadow-float: 0 24rpx 64rpx -12rpx rgba(29, 78, 216, 0.15);
+$shadow-card-hover: 0 32rpx 80rpx -16rpx rgba(15, 23, 42, 0.08);
+
+// Typography
+$font-size-xs: 22rpx;
+$font-size-sm: 24rpx;
+$font-size-md: 28rpx;
+$font-size-lg: 30rpx;
+$font-size-xl: 34rpx;
+$font-size-xxl: 40rpx;
+
+// Mixins
+@mixin text-ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@mixin text-ellipsis-multi($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin button-reset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  &::after {
+    border: none;
+  }
+}
+
+@mixin scroll-x-container {
+  white-space: nowrap;
+  width: 100%;
+}
+
+@mixin scroll-x-item($width) {
+  display: inline-flex;
+  width: $width;
+}

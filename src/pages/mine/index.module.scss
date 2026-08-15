@@ -1,0 +1,173 @@
+@use '../../styles/variables.scss' as *;
+
+.minePage {
+  height: 100vh;
+  background-color: $color-bg-page;
+}
+
+.container {
+  min-height: 100%;
+}
+
+.userInfo {
+  background: transparent;
+  padding: 80rpx $spacing-lg 100rpx;
+  display: flex;
+  align-items: center;
+  color: $color-text-primary;
+  position: relative;
+  overflow: hidden;
+
+  .glowBg {
+    position: absolute;
+    top: -100rpx;
+    right: -100rpx;
+    width: 500rpx;
+    height: 500rpx;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 60%);
+    border-radius: 50%;
+    z-index: 0;
+  }
+
+  .avatar {
+    width: 140rpx;
+    height: 140rpx;
+    border-radius: $radius-round;
+    background-color: $color-bg-card;
+    margin-right: $spacing-md;
+    border: 4rpx solid $color-border;
+    box-shadow: 0 8rpx 16rpx rgba(0, 0, 0, 0.3);
+    z-index: 1;
+  }
+
+  .userDetail {
+    flex: 1;
+    z-index: 1;
+
+    .username {
+      font-size: 44rpx;
+      font-weight: 700;
+      margin-bottom: $spacing-xs;
+      letter-spacing: 2rpx;
+    }
+
+    .userLevel {
+      font-size: $font-size-xs;
+      background: rgba(139, 92, 246, 0.15);
+      color: $color-primary-light;
+      padding: 6rpx 20rpx;
+      border-radius: $radius-round;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      font-weight: 600;
+
+      .levelDot {
+        width: 12rpx;
+        height: 12rpx;
+        background-color: $color-primary-light;
+        border-radius: 50%;
+        margin-right: 8rpx;
+        box-shadow: 0 0 8rpx $color-primary-light;
+      }
+    }
+  }
+}
+
+.statsCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+  margin: -60rpx $spacing-lg $spacing-lg;
+  padding: $spacing-xl $spacing-md;
+  box-shadow: 0 16rpx 48rpx -12rpx rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+
+  .statItem {
+    @include flex-center;
+    flex-direction: column;
+    flex: 1;
+
+    .statNum {
+      font-size: 48rpx;
+      font-weight: 800;
+      color: $color-text-primary;
+      margin-bottom: $spacing-xs;
+    }
+
+    .statLabel {
+      font-size: $font-size-sm;
+      font-weight: 500;
+      color: $color-text-secondary;
+    }
+  }
+
+  .statDivider {
+    width: 2rpx;
+    height: 60rpx;
+    background-color: $color-border;
+  }
+}
+
+.menuList {
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  margin: 0 $spacing-lg $spacing-xl;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: 0 16rpx 48rpx -12rpx rgba(0, 0, 0, 0.2);
+
+  .menuItem {
+    @include flex-between;
+    padding: $spacing-lg;
+    background: transparent;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:active {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .menuLeft {
+      @include flex-center;
+
+      .menuIconWrapper {
+        width: 64rpx;
+        height: 64rpx;
+        border-radius: $radius-md;
+        @include flex-center;
+        margin-right: $spacing-md;
+        
+        &.bgBlue { background: rgba(59, 130, 246, 0.15); }
+        &.bgYellow { background: rgba(245, 158, 11, 0.15); }
+        &.bgGreen { background: rgba(16, 185, 129, 0.15); }
+        &.bgGray { background: rgba(100, 116, 139, 0.15); }
+        &.bgPurple { background: rgba(139, 92, 246, 0.15); }
+      }
+
+      .menuIcon {
+        font-size: 32rpx;
+      }
+
+      .menuText {
+        font-size: 30rpx;
+        font-weight: 500;
+        color: $color-text-primary;
+      }
+    }
+
+    .menuArrow {
+      font-size: 28rpx;
+      color: $color-text-placeholder;
+      font-family: monospace;
+    }
+  }
+}

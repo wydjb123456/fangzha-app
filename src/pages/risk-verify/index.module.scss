@@ -1,0 +1,233 @@
+@use '../../styles/variables.scss' as *;
+
+.riskVerifyPage {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+  position: relative;
+  overflow-y: auto;
+}
+
+.bgDecoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 500rpx;
+  overflow: hidden;
+  z-index: 0;
+
+  .glowTop {
+    position: absolute;
+    top: -150rpx;
+    right: -100rpx;
+    width: 600rpx;
+    height: 600rpx;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+    filter: blur(40rpx);
+  }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  padding: $spacing-lg $spacing-md;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.header {
+  margin-bottom: $spacing-xl;
+  padding: 0 $spacing-sm;
+  
+  .titleWrapper {
+    display: flex;
+    align-items: center;
+    margin-bottom: $spacing-xs;
+
+    .titleIcon {
+      font-size: 48rpx;
+      margin-right: $spacing-sm;
+    }
+
+    .title {
+      font-size: 48rpx;
+      font-weight: 800;
+      color: $color-text-primary;
+      letter-spacing: 2rpx;
+    }
+  }
+  
+  .subtitle {
+    font-size: 28rpx;
+    color: $color-text-secondary;
+    font-weight: 500;
+    margin-left: 64rpx;
+  }
+}
+
+.cardBase {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+  box-shadow: 0 16rpx 40rpx -12rpx rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.inputCard {
+  @extend .cardBase;
+  border-radius: 40rpx;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-xl;
+
+  .inputWrapper {
+    position: relative;
+    background-color: rgba(15, 23, 42, 0.5);
+    border-radius: 24rpx;
+    border: 2rpx solid transparent;
+    transition: all 0.3s ease;
+    margin-bottom: $spacing-lg;
+    padding: $spacing-md;
+
+    &:focus-within {
+      background-color: rgba(30, 41, 59, 0.8);
+      border-color: $color-primary;
+      box-shadow: 0 0 0 4rpx rgba(139, 92, 246, 0.2);
+    }
+
+    .input {
+      width: 100%;
+      font-size: 30rpx;
+      color: $color-text-primary;
+      box-sizing: border-box;
+      height: 80rpx;
+    }
+
+    .placeholder {
+      color: $color-text-placeholder;
+    }
+  }
+
+  .submitBtn {
+    @include button-reset;
+    background: linear-gradient(135deg, $color-primary-dark 0%, $color-primary 100%);
+    color: white;
+    height: 100rpx;
+    border-radius: 30rpx;
+    @include flex-center;
+    box-shadow: 0 16rpx 32rpx -8rpx rgba(139, 92, 246, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    .btnContent {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34rpx;
+      font-weight: 600;
+      letter-spacing: 2rpx;
+
+      .btnIcon {
+        margin-right: 12rpx;
+        font-size: 36rpx;
+      }
+    }
+
+    &:active {
+      transform: scale(0.98);
+      box-shadow: 0 8rpx 16rpx -4rpx rgba(139, 92, 246, 0.4);
+    }
+    
+    &.disabled {
+      background: rgba(255, 255, 255, 0.1);
+      color: $color-text-placeholder;
+      box-shadow: none;
+      transform: none;
+    }
+
+    &.loading {
+      opacity: 0.9;
+      pointer-events: none;
+    }
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 36rpx;
+  height: 36rpx;
+  border: 4rpx solid rgba(255,255,255,0.3);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 16rpx;
+}
+
+.resultCard {
+  @extend .cardBase;
+  border-radius: 40rpx;
+  padding: $spacing-lg;
+  border-color: rgba(139, 92, 246, 0.3);
+  box-shadow: inset 0 0 20rpx rgba(139, 92, 246, 0.05);
+  opacity: 0;
+  transform: translateY(20rpx);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: $spacing-xl;
+
+  &.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .resultHeader {
+    display: flex;
+    align-items: center;
+    margin-bottom: $spacing-md;
+    padding-bottom: $spacing-md;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    .resultIconWrapper {
+      width: 72rpx;
+      height: 72rpx;
+      background: rgba(139, 92, 246, 0.15);
+      border-radius: 20rpx;
+      @include flex-center;
+      margin-right: $spacing-sm;
+
+      .icon {
+        font-size: 40rpx;
+      }
+    }
+    
+    .resultTitleGroup {
+      display: flex;
+      flex-direction: column;
+
+      .title {
+        font-size: 32rpx;
+        font-weight: 700;
+        color: $color-text-primary;
+        margin-bottom: 4rpx;
+      }
+
+      .time {
+        font-size: 24rpx;
+        color: $color-text-secondary;
+      }
+    }
+  }
+
+  .resultContent {
+    max-height: 600rpx;
+    
+    .resultText {
+      font-size: 30rpx;
+      color: $color-text-primary;
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
+  }
+}

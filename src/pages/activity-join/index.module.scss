@@ -1,0 +1,86 @@
+@use '../../styles/variables.scss' as *;
+
+.activityJoinPage {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+  position: relative;
+}
+
+.container {
+  padding: $spacing-lg;
+  min-height: 100%;
+}
+
+.header {
+  margin-bottom: $spacing-lg;
+  .title {
+    display: block;
+    font-size: $font-size-xxl;
+    font-weight: 600;
+    color: $color-primary;
+    margin-bottom: $spacing-sm;
+  }
+  .subtitle {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+}
+
+.formCard {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+
+  .formItem {
+    margin-bottom: $spacing-lg;
+
+    .label {
+      display: block;
+      font-size: $font-size-md;
+      font-weight: 600;
+      color: $color-text-primary;
+      margin-bottom: $spacing-sm;
+    }
+
+    .pickerBox {
+      width: 100%;
+      height: 88rpx;
+      background-color: $color-bg-page;
+      border-radius: $radius-md;
+      padding: 0 $spacing-md;
+      font-size: $font-size-md;
+      color: $color-text-primary;
+      box-sizing: border-box;
+      @include flex-center;
+      justify-content: flex-start;
+
+      &.placeholder {
+        color: $color-text-placeholder;
+      }
+    }
+  }
+
+  .submitBtn {
+    @include button-reset;
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    color: white;
+    height: 96rpx;
+    border-radius: $radius-button;
+    @include flex-center;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    box-shadow: $shadow-float;
+    margin-top: $spacing-xl;
+    
+    &:active {
+      opacity: 0.9;
+    }
+
+    &.disabled {
+      background: $color-border;
+      color: $color-text-placeholder;
+      box-shadow: none;
+    }
+  }
+}

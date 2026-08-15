@@ -1,0 +1,96 @@
+@use '../../styles/variables.scss' as *;
+
+.articleDetailPage {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+}
+
+.coverImage {
+  width: 100%;
+  height: 400rpx;
+}
+
+.contentContainer {
+  position: relative;
+  margin-top: -40rpx;
+  background: $color-bg-page;
+  border-radius: 40rpx 40rpx 0 0;
+  padding: $spacing-xl $spacing-lg;
+}
+
+.header {
+  margin-bottom: $spacing-lg;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: $spacing-md;
+
+  .title {
+    font-size: 44rpx;
+    font-weight: 700;
+    color: $color-text-primary;
+    line-height: 1.4;
+    margin-bottom: $spacing-md;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    .metaLeft {
+      display: flex;
+      align-items: center;
+
+      .tag {
+        background: rgba(139, 92, 246, 0.15);
+        color: $color-primary-light;
+        padding: 4rpx 16rpx;
+        border-radius: 8rpx;
+        font-size: 24rpx;
+        margin-right: $spacing-sm;
+      }
+      
+      .date {
+        font-size: 24rpx;
+        color: $color-text-secondary;
+      }
+    }
+
+    .views {
+      font-size: 24rpx;
+      color: $color-text-secondary;
+    }
+  }
+}
+
+.body {
+  .paragraph {
+    font-size: 30rpx;
+    color: $color-text-primary;
+    line-height: 1.8;
+    margin-bottom: $spacing-md;
+    text-indent: 2em;
+  }
+}
+
+.footer {
+  margin-top: $spacing-xl;
+  padding-top: $spacing-lg;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+
+  .shareBtn {
+    @include button-reset;
+    width: 240rpx;
+    height: 80rpx;
+    background: rgba(139, 92, 246, 0.15);
+    color: $color-primary-light;
+    border-radius: 999rpx;
+    @include flex-center;
+    font-size: 28rpx;
+    
+    &:active {
+      background: rgba(139, 92, 246, 0.25);
+    }
+  }
+}

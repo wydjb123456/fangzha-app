@@ -1,0 +1,439 @@
+@use '../../styles/variables.scss' as *;
+
+.adminPage {
+  height: 100vh;
+  background: linear-gradient(180deg, #F8FAFC 0%, $color-bg-page 100%);
+}
+
+.loginContainer {
+  height: 100%;
+  @include flex-center;
+  padding: $spacing-lg;
+}
+
+.loginCard {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20rpx);
+  border: 2rpx solid rgba(255, 255, 255, 0.8);
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  box-shadow: $shadow-card;
+
+  .loginTitle {
+    display: block;
+    font-size: 40rpx;
+    font-weight: 700;
+    color: $color-primary;
+    text-align: center;
+    margin-bottom: $spacing-xl;
+  }
+
+  .loginInput {
+    width: 100%;
+    height: 96rpx;
+    background: #F1F5F9;
+    border-radius: $radius-md;
+    padding: 0 $spacing-md;
+    font-size: $font-size-md;
+    box-sizing: border-box;
+    margin-bottom: $spacing-lg;
+    border: 2rpx solid transparent;
+    transition: all 0.3s ease;
+
+    &:focus {
+      background: white;
+      border-color: $color-primary-light;
+      box-shadow: 0 0 0 4rpx rgba(59, 130, 246, 0.1);
+    }
+  }
+
+  .loginBtn {
+    @include button-reset;
+    background: linear-gradient(135deg, #1D4ED8 0%, #3B82F6 100%);
+    color: white;
+    height: 96rpx;
+    border-radius: $radius-button;
+    @include flex-center;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    margin-bottom: $spacing-md;
+    box-shadow: 0 16rpx 32rpx -8rpx rgba(29, 78, 216, 0.4);
+    
+    &:active {
+      transform: translateY(2rpx);
+    }
+  }
+
+  .loginTips {
+    display: block;
+    text-align: center;
+    font-size: $font-size-sm;
+    color: $color-text-placeholder;
+  }
+}
+
+.container {
+  padding: $spacing-lg;
+  min-height: 100%;
+}
+
+.header {
+  margin-bottom: $spacing-xl;
+  .title {
+    font-size: 48rpx;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+}
+
+.tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10rpx);
+  border-radius: $radius-round;
+  padding: 8rpx;
+  margin-bottom: $spacing-xl;
+  box-shadow: $shadow-card;
+
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: $spacing-sm 0;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    border-radius: $radius-round;
+    transition: all 0.3s ease;
+    font-weight: 500;
+
+    &.active {
+      background: white;
+      color: $color-primary;
+      font-weight: 600;
+      box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+    }
+  }
+}
+
+.formCard {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-lg;
+
+  .formItem {
+    margin-bottom: $spacing-lg;
+
+    .label {
+      display: block;
+      font-size: $font-size-md;
+      font-weight: 600;
+      color: $color-text-primary;
+      margin-bottom: $spacing-sm;
+    }
+
+    .input {
+      width: 100%;
+      height: 88rpx;
+      background-color: $color-bg-page;
+      border-radius: $radius-md;
+      padding: 0 $spacing-md;
+      font-size: $font-size-md;
+      box-sizing: border-box;
+    }
+
+    .textarea {
+      width: 100%;
+      height: 200rpx;
+      background-color: $color-bg-page;
+      border-radius: $radius-md;
+      padding: $spacing-md;
+      font-size: $font-size-md;
+      box-sizing: border-box;
+    }
+  }
+
+  .submitBtn {
+    @include button-reset;
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    color: white;
+    height: 88rpx;
+    border-radius: $radius-button;
+    @include flex-center;
+    font-size: $font-size-md;
+    font-weight: 600;
+    box-shadow: $shadow-float;
+    flex: 1;
+    
+    &:active {
+      opacity: 0.9;
+    }
+  }
+
+  .cancelBtn {
+    @include button-reset;
+    background-color: $color-bg-page;
+    color: $color-text-secondary;
+    height: 88rpx;
+    border-radius: $radius-button;
+    @include flex-center;
+    font-size: $font-size-md;
+    flex: 1;
+    margin-left: $spacing-md;
+  }
+
+  .btnGroup {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .formTitle {
+    display: block;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    margin-bottom: $spacing-lg;
+    color: $color-primary;
+  }
+
+  .optionRow {
+    display: flex;
+    align-items: center;
+    margin-bottom: $spacing-sm;
+
+    .radioBtn {
+      width: 40rpx;
+      height: 40rpx;
+      border-radius: $radius-round;
+      border: 2rpx solid $color-border;
+      margin-right: $spacing-md;
+      flex-shrink: 0;
+
+      &.radioActive {
+        border-color: $color-primary;
+        background-color: $color-primary;
+        box-shadow: inset 0 0 0 4rpx white;
+      }
+    }
+
+    .input {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.listCard {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+
+  .listTitle {
+    display: block;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    margin-bottom: $spacing-lg;
+    padding-bottom: $spacing-md;
+    border-bottom: 2rpx solid $color-border;
+  }
+
+  .emptyTips {
+    display: block;
+    text-align: center;
+    color: $color-text-placeholder;
+    font-size: $font-size-sm;
+    padding: $spacing-xl 0;
+  }
+
+  .qItem {
+    border: 2rpx solid $color-border;
+    border-radius: $radius-md;
+    padding: $spacing-md;
+    margin-bottom: $spacing-md;
+
+    .qHeader {
+      margin-bottom: $spacing-sm;
+      .qTitle {
+        font-size: $font-size-md;
+        font-weight: 600;
+        color: $color-text-primary;
+        line-height: 1.5;
+      }
+    }
+
+    .qTags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $spacing-xs;
+      margin-bottom: $spacing-sm;
+
+      .tag {
+        font-size: $font-size-xs;
+        color: $color-primary;
+        background-color: rgba($color-primary, 0.1);
+        padding: 4rpx 12rpx;
+        border-radius: 4rpx;
+      }
+    }
+
+    .qActions {
+      display: flex;
+      justify-content: flex-end;
+      gap: $spacing-md;
+      border-top: 2rpx dashed $color-border;
+      padding-top: $spacing-sm;
+
+      .editBtn {
+        font-size: $font-size-sm;
+        color: $color-primary;
+      }
+      
+      .delBtn {
+        font-size: $font-size-sm;
+        color: $color-error;
+      }
+    }
+  }
+}
+
+.qrCard {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .qrTitle {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    margin-bottom: $spacing-md;
+  }
+
+  .qrBox {
+    width: 300rpx;
+    height: 300rpx;
+    border: 2rpx dashed $color-border;
+    border-radius: $radius-md;
+    @include flex-center;
+    margin-bottom: $spacing-md;
+
+    .mockQr {
+      @include flex-center;
+      flex-direction: column;
+      font-size: $font-size-md;
+      color: $color-primary;
+    }
+  }
+
+  .copyBtn {
+    @include button-reset;
+    background-color: rgba($color-primary, 0.1);
+    color: $color-primary;
+    height: 72rpx;
+    border-radius: $radius-button;
+    @include flex-center;
+    padding: 0 $spacing-lg;
+    font-size: $font-size-sm;
+    margin-bottom: $spacing-sm;
+  }
+
+  .tips {
+    font-size: $font-size-xs;
+    color: $color-text-placeholder;
+    text-align: center;
+  }
+}
+
+.statsContainer {
+  .statsHeader {
+    margin-bottom: $spacing-md;
+    .statsTitle {
+      font-size: $font-size-lg;
+      font-weight: 600;
+      color: $color-text-primary;
+    }
+  }
+
+  .emptyCard {
+    background: white;
+    border-radius: $radius-lg;
+    padding: $spacing-xl;
+    text-align: center;
+    color: $color-text-placeholder;
+    box-shadow: $shadow-card;
+  }
+
+  .activityStatCard {
+    background: white;
+    border-radius: $radius-lg;
+    padding: $spacing-lg;
+    margin-bottom: $spacing-md;
+    box-shadow: $shadow-card;
+
+    .actInfo {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: $spacing-lg;
+      
+      .actName {
+        font-size: $font-size-lg;
+        font-weight: 600;
+        color: $color-text-primary;
+        flex: 1;
+      }
+      .actTime {
+        font-size: $font-size-xs;
+        color: $color-text-placeholder;
+      }
+    }
+
+    .actStats {
+      display: flex;
+      justify-content: space-between;
+      background: #F8FAFC;
+      border-radius: $radius-md;
+      padding: $spacing-md;
+      margin-bottom: $spacing-lg;
+
+      .statBox {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+
+        .statValue {
+          font-size: 36rpx;
+          font-weight: 700;
+          color: $color-primary;
+          margin-bottom: 4rpx;
+        }
+        .statLabel {
+          font-size: 20rpx;
+          color: $color-text-secondary;
+        }
+
+        &:not(:last-child) {
+          border-right: 2rpx solid $color-border;
+        }
+      }
+    }
+
+    .actActions {
+      display: flex;
+      justify-content: flex-end;
+      gap: $spacing-lg;
+
+      .viewDetail {
+        font-size: $font-size-sm;
+        color: $color-primary;
+      }
+      .getQR {
+        font-size: $font-size-sm;
+        color: $color-primary;
+      }
+    }
+  }
+}

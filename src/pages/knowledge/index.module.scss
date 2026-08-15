@@ -1,0 +1,196 @@
+@use '../../styles/variables.scss' as *;
+
+.knowledgePage {
+  height: 100vh;
+  background-color: $color-bg-page;
+  position: relative;
+}
+
+.bgDecoration {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 600rpx;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+
+  .glowTop {
+    position: absolute;
+    top: -200rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800rpx;
+    height: 800rpx;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 60%);
+    border-radius: 50%;
+    filter: blur(40rpx);
+  }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  padding: $spacing-lg;
+  min-height: 100%;
+}
+
+.header {
+  padding: $spacing-xl 0 $spacing-sm;
+  .title {
+    font-size: 56rpx;
+    font-weight: 800;
+    color: $color-text-primary;
+    letter-spacing: 2rpx;
+  }
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: $radius-round;
+  padding: 0 $spacing-md;
+  height: 80rpx;
+  margin-bottom: $spacing-lg;
+  transition: all 0.3s ease;
+
+  &:focus-within {
+    background: rgba(30, 41, 59, 0.9);
+    border-color: $color-primary;
+    box-shadow: 0 0 0 4rpx rgba(139, 92, 246, 0.2);
+  }
+
+  .searchIcon {
+    font-size: 32rpx;
+    margin-right: $spacing-sm;
+    color: $color-text-secondary;
+  }
+
+  .searchInput {
+    flex: 1;
+    font-size: 28rpx;
+    color: $color-text-primary;
+    height: 100%;
+  }
+
+  .clearIcon {
+    font-size: 28rpx;
+    color: $color-text-secondary;
+    padding: $spacing-xs;
+    margin-left: $spacing-sm;
+    
+    &:active {
+      opacity: 0.7;
+    }
+  }
+}
+
+.categoryList {
+  display: flex;
+  margin-bottom: $spacing-xl;
+  gap: $spacing-md;
+
+  .categoryItem {
+    padding: $spacing-sm $spacing-lg;
+    border-radius: $radius-round;
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid $color-border;
+    color: $color-text-secondary;
+    font-size: 28rpx;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+
+    &.active {
+      background: rgba(139, 92, 246, 0.2);
+      color: $color-primary-light;
+      border-color: $color-primary;
+    }
+  }
+}
+
+.articleList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.cardBase {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+  box-shadow: 0 16rpx 40rpx -12rpx rgba(0, 0, 0, 0.2);
+}
+
+.articleCard {
+  @extend .cardBase;
+  padding: $spacing-md;
+  display: flex;
+  gap: $spacing-md;
+  transition: all 0.2s;
+
+  &:active {
+    transform: scale(0.98);
+    background: rgba(30, 41, 59, 0.8);
+  }
+
+  .articleImage {
+    width: 220rpx;
+    height: 160rpx;
+    border-radius: $radius-sm;
+    flex-shrink: 0;
+  }
+
+  .articleInfo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+
+    .articleTitle {
+      font-size: 32rpx;
+      font-weight: 600;
+      color: $color-text-primary;
+      line-height: 1.4;
+      @include text-ellipsis-multi(2);
+    }
+
+    .articleDesc {
+      font-size: 26rpx;
+      color: $color-text-secondary;
+      line-height: 1.4;
+      margin-top: 8rpx;
+      margin-bottom: auto;
+      @include text-ellipsis-multi(2);
+    }
+
+    .articleMeta {
+      @include flex-between;
+      font-size: 24rpx;
+      color: $color-text-placeholder;
+      
+      .categoryTag {
+        background: rgba(139, 92, 246, 0.1);
+        color: $color-primary;
+        padding: 4rpx 12rpx;
+        border-radius: $radius-sm;
+      }
+
+      .views {
+        color: $color-text-secondary;
+      }
+    }
+  }
+}
+
+.emptyState {
+  text-align: center;
+  padding: 80rpx 40rpx;
+  color: $color-text-secondary;
+  font-size: 28rpx;
+  background: rgba(30, 41, 59, 0.3);
+  border-radius: $radius-lg;
+  border: 1px dashed $color-border;
+}
